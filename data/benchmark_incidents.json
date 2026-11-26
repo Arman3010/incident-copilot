@@ -1,0 +1,152 @@
+[
+  {
+    "service": "worker-pool",
+    "expected": "memory-oom",
+    "logs": "2026-06-14 09:12:03 ERROR worker exited after crossing container memory ceiling; rss=3.8GiB limit=3.5GiB\n2026-06-14 09:12:04 kubelet restarted task worker-pool-6d9\n2026-06-14 09:12:30 WARN memory climbed from 1.1GiB to 3.8GiB in 12 minutes"
+  },
+  {
+    "service": "image-renderer",
+    "expected": "memory-oom",
+    "logs": "2026-06-14T10:22:01Z FATAL JavaScript heap exhausted while optimizing customer-uploaded image\n10:22:02 process image-renderer pid 8156 terminated with signal 6\n10:22:07 supervisor started replacement; same payload failed again"
+  },
+  {
+    "service": "reporting",
+    "expected": "memory-oom",
+    "logs": "pod report-batch-55c restarted 4 times since 02:00\nlastState: terminated, reason OOMKilled, exitCode 137\nWARN working set doubled after report export batch increased to 40k rows"
+  },
+  {
+    "service": "cart-api",
+    "expected": "db-connection-pool",
+    "logs": "09:45:18 ERROR acquire() waited 25s; no slot returned for checkout query\n09:45:19 active=64 idle=0 waiting=112 pool=64\n09:45:44 request /cart/confirm aborted: database lease deadline exceeded"
+  },
+  {
+    "service": "ledger-writer",
+    "expected": "db-connection-pool",
+    "logs": "ERROR database says remaining client slots are reserved for administrators\nWARN 73 sessions are idle inside open transactions\nnew ledger writes retry, then fail after pool acquisition deadline"
+  },
+  {
+    "service": "inventory",
+    "expected": "db-connection-pool",
+    "logs": "db client acquisition timeout 15s (pool max 32)\nqueue of waiting callers rose from 4 to 91 during nightly reconciliation\nslow query dashboard shows several transactions holding connections for minutes"
+  },
+  {
+    "service": "artifact-store",
+    "expected": "disk-full",
+    "logs": "write /mnt/cache/part-884.tmp failed: errno=28; device has no free blocks\ndocker overlay is 99.9% used, 0 bytes available\nretrying upload did not create the checksum file"
+  },
+  {
+    "service": "metrics-node",
+    "expected": "disk-full",
+    "logs": "WARN cannot create new file under /var/lib/metrics: too many links\ndf reports 41% capacity but inode count is 100%\nERROR compaction stopped because the filesystem cannot allocate an inode"
+  },
+  {
+    "service": "warehouse-db",
+    "expected": "disk-full",
+    "logs": "PANIC failed to extend pg_wal segment: no space left on device\nbackup staging directory contains 480GB of old snapshots\nreplica fell behind after WAL writes began failing"
+  },
+  {
+    "service": "checkout-edge",
+    "expected": "http-5xx-spike",
+    "logs": "POST /v2/submit started returning 502 for several regions just after release 8f3c\nupstream connect timeout after 3.0s; retry also failed\n5xx ratio jumped from 0.2% to 19% in two minutes"
+  },
+  {
+    "service": "profile-web",
+    "expected": "http-5xx-spike",
+    "logs": "load balancer marked 7 of 8 targets unhealthy\nusers see intermittent 503 on profile pages; healthy target count oscillates 1->0->2\napplication process is alive but /ready takes 9 seconds"
+  },
+  {
+    "service": "shipping-api",
+    "expected": "http-5xx-spike",
+    "logs": "gateway returned 504 while waiting on carrier quote service\nrequests exceeded the 4s upstream deadline; failures now 11%\nfirst bad sample at 14:06, deployment completed at 14:03"
+  },
+  {
+    "service": "mobile-api",
+    "expected": "certificate-expiry",
+    "logs": "TLS alert: certificate expired for api.mobile.example.net\nclients on older app builds reject the presented chain\ncertificate manager renewal job has failed for 3 consecutive nights"
+  },
+  {
+    "service": "vendor-bridge",
+    "expected": "certificate-expiry",
+    "logs": "x509 verification failed: leaf certificate is outside its validity window\npartner calls fail during handshake before any HTTP response\nproxy still serves serial 03AF; renewed secret has serial 04B1"
+  },
+  {
+    "service": "edge-ingress",
+    "expected": "certificate-expiry",
+    "logs": "WARN cert renewal challenge returned 404 from /.well-known/acme-challenge\npublic endpoint expires in 6 hours\nnew certificate file exists on disk but ingress workers report old notAfter date"
+  },
+  {
+    "service": "email-events",
+    "expected": "kafka-consumer-lag",
+    "logs": "consumer position is 2,701,443 messages behind the latest offset\nthree workers process at 180 msg/s while producers average 950 msg/s\nbacklog has grown every 5 minutes since 08:00"
+  },
+  {
+    "service": "audit-stream",
+    "expected": "kafka-consumer-lag",
+    "logs": "partition 6 offset remains 44108 for 19 minutes; same record retries on every poll\nrebalance completed twice, but group progress did not move\nother partitions continue advancing normally"
+  },
+  {
+    "service": "billing-events",
+    "expected": "kafka-consumer-lag",
+    "logs": "group coordinator keeps revoking assignments after handlers exceed poll interval\nlag spread across partitions increased from 8k to 240k\nconsumer count is below the topic partition count"
+  },
+  {
+    "service": "session-api",
+    "expected": "dns-failure",
+    "logs": "lookup for cache-primary.prod returns NXDOMAIN from two app nodes\ngetaddrinfo failed before the TCP connection was attempted\nother names in the same private zone resolve normally"
+  },
+  {
+    "service": "fulfillment",
+    "expected": "dns-failure",
+    "logs": "pods report intermittent resolver timeout querying 10.96.0.10\nCoreDNS deployment has 1/4 replicas ready after node drain\nservice discovery failures correlate with the resolver errors"
+  },
+  {
+    "service": "tenant-router",
+    "expected": "dns-failure",
+    "logs": "UnknownHostException for tenant-config.internal on every cold start\n/etc/resolv.conf contains search domains from the previous namespace\nmanual lookup against the authoritative resolver returns the expected A record"
+  },
+  {
+    "service": "thumbnailer",
+    "expected": "high-cpu",
+    "logs": "container CPU limit throttled 72% of runtime during image conversion\nnode load average is 31 on 8 vCPUs; p99 rose from 400ms to 8s\nrequest volume is flat compared with yesterday"
+  },
+  {
+    "service": "pricing",
+    "expected": "high-cpu",
+    "logs": "one pricing worker consumes an entire core in a tight retry loop\nCPU stayed above 98% for 16 minutes after config rollout r142\nqueue age is rising while memory and disk remain steady"
+  },
+  {
+    "service": "search-index",
+    "expected": "high-cpu",
+    "logs": "worker nodes are saturated at 16 cores each; ingestion throughput halved\ntraffic increased 3x after the partner backfill began\nno single process crash or memory pressure reported"
+  },
+  {
+    "service": "identity",
+    "expected": "none",
+    "logs": "ERROR token rejected: signature does not match configured key id k-2026-04\nlogin requests return 401 after signing-key rotation\nJWKS response is reachable and contains the new key"
+  },
+  {
+    "service": "public-api",
+    "expected": "none",
+    "logs": "09:20:01 POST /v1/export returned 429 Too Many Requests\nquota bucket for account 918 reached 1200 calls per minute\nresponse includes Retry-After: 30; service health checks remain green"
+  },
+  {
+    "service": "media-ingest",
+    "expected": "none",
+    "logs": "ERROR PutObject rejected by object store: AccessDenied\nrole media-uploader is missing permission for bucket customer-assets\nDNS and TLS handshake to storage endpoint both succeeded"
+  },
+  {
+    "service": "accounts-db",
+    "expected": "none",
+    "logs": "ERROR transaction rolled back: deadlock detected between invoice and account updates\nlock wait graph shows two writers acquiring rows in opposite order\nconnection pool has 18 idle slots available"
+  },
+  {
+    "service": "search-indexer",
+    "expected": "none",
+    "logs": "ERROR document rejected by schema validator: field 'published_at' expected timestamp, got array\nindex refresh skipped 413 malformed records from vendor feed\nconsumer offsets continue advancing and no broker backlog is present"
+  },
+  {
+    "service": "notifications",
+    "expected": "none",
+    "logs": "ERROR SMTP server rejected message with 550 mailbox unavailable\nretry policy delivered the same permanent rejection 6 times\nprovider status page reports normal delivery service"
+  }
+]

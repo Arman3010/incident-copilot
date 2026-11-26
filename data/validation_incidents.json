@@ -1,0 +1,122 @@
+[
+  {
+    "logs": "WARN resident memory climbed from 900MiB to 3.4GiB during one batch\nERROR worker terminated after the container hit its 3.5GiB limit\nKubernetes restarted thumbnail-jobs-7c4 with exit code 137",
+    "expected": "memory-oom",
+    "service": "thumbnail-jobs"
+  },
+  {
+    "logs": "FATAL runtime could not reserve another 512MB for the aggregation map\nprocess etl-runner pid 2401 was killed by the kernel\nRestarted twice; each attempt fails after loading the same large customer partition",
+    "expected": "memory-oom",
+    "service": "etl-runner"
+  },
+  {
+    "logs": "WARN 86 requests queued for a database lease\nERROR acquire connection exceeded 20 second deadline\nactive connections 48 of 48; idle connections 0; database health check responds",
+    "expected": "db-connection-pool",
+    "service": "checkout-api"
+  },
+  {
+    "logs": "postgres rejected new client: connection limit reached\nseveral app sessions have remained idle in transaction since the morning deploy\ninvoice requests fail while the database itself remains reachable",
+    "expected": "db-connection-pool",
+    "service": "invoice-writer"
+  },
+  {
+    "logs": "write failed on /mnt/archive/chunk-992: errno 28\nvolume has 0.2GB free out of 900GB\ncompression workers cannot create temporary files and archive uploads stop",
+    "expected": "disk-full",
+    "service": "log-archive"
+  },
+  {
+    "logs": "database checkpoint failed because the WAL directory cannot grow\nfilesystem reports 100% used; new journal segment was not created\nreplication is paused while writes are failing",
+    "expected": "disk-full",
+    "service": "events-db"
+  },
+  {
+    "logs": "After build 6.18.2, /products requests began returning 502 from the edge\nthree backend targets fail the readiness probe\nerror rate moved from under 1% to 14% within five minutes",
+    "expected": "http-5xx-spike",
+    "service": "storefront"
+  },
+  {
+    "logs": "Upstream quote call exceeds the gateway's 2 second limit\nclients receive 504 for roughly one in ten requests\nload balancer target health is flapping across two zones",
+    "expected": "http-5xx-spike",
+    "service": "quote-service"
+  },
+  {
+    "logs": "TLS handshake rejected because the server certificate passed its notAfter date\npartner calls fail before an HTTP status is received\nrenewal controller has reported challenge failures since yesterday",
+    "expected": "certificate-expiry",
+    "service": "partner-api"
+  },
+  {
+    "logs": "Browsers warn that the console certificate is no longer valid\nproxy still presents the old certificate serial after this morning's renewal\nnew certificate is present in the secret but listener reload has not occurred",
+    "expected": "certificate-expiry",
+    "service": "admin-console"
+  },
+  {
+    "logs": "Consumer offset has advanced by only 400 records in the last 10 minutes while publishers sent 48k\nbacklog is concentrated on partitions 1 and 4\nconsumer replicas are healthy but queue age continues rising",
+    "expected": "kafka-consumer-lag",
+    "service": "audit-consumer"
+  },
+  {
+    "logs": "The group has rejoined four times; the same partition assignment is repeatedly revoked\nposition is unchanged at offset 77109\nhandler takes 90 seconds for a message and the rest of the topic falls behind",
+    "expected": "kafka-consumer-lag",
+    "service": "mail-events"
+  },
+  {
+    "logs": "Lookup for accounts.svc returns NXDOMAIN from all new pods\ngetaddrinfo fails before the service attempts a socket connection\nmanual query against the cluster resolver returns no record",
+    "expected": "dns-failure",
+    "service": "profile-service"
+  },
+  {
+    "logs": "Application startup pauses on resolver timeout for warehouse-db.internal\nCoreDNS logs show repeated SERVFAIL responses after the zone update\nconnecting directly to the database IP succeeds",
+    "expected": "dns-failure",
+    "service": "inventory-sync"
+  },
+  {
+    "logs": "CPU throttling time reached 68% of the last minute\nload average is 42 on a 12 core worker; jobs now take four times longer\nno corresponding increase in request count",
+    "expected": "high-cpu",
+    "service": "video-transcoder"
+  },
+  {
+    "logs": "One replica is using 99% CPU in a hot loop after enabling the new ranking plugin\np95 request time rose from 280ms to 6.4s\nmemory remains stable and the other replicas are mostly idle",
+    "expected": "high-cpu",
+    "service": "search-api"
+  },
+  {
+    "logs": "ERROR bearer token rejected because its signature does not match the active signing key\nclients receive HTTP 401 after key rotation\nissuer metadata is available and the signing key id is present",
+    "expected": "none",
+    "service": "login"
+  },
+  {
+    "logs": "ERROR request quota exceeded for workspace 4f2\nendpoint responds 429 and includes a retry-after header\nusage dashboard shows the workspace crossed its 900 calls/minute plan",
+    "expected": "none",
+    "service": "report-api"
+  },
+  {
+    "logs": "ERROR object store refused PutObject with AccessDenied\nservice role lacks permission to write to bucket customer-media\nendpoint DNS lookup and TLS negotiation both succeed",
+    "expected": "none",
+    "service": "asset-upload"
+  },
+  {
+    "logs": "ERROR transaction aborted after PostgreSQL detected a deadlock between two update statements\nlock graph shows each transaction waiting for the row held by the other\nconnection pool has 23 idle slots",
+    "expected": "none",
+    "service": "customer-db"
+  },
+  {
+    "logs": "ERROR payload rejected: field created_at must be an ISO date, received nested object\nvalidator quarantined 237 records from today's supplier feed\nconsumer continues to read new offsets and broker lag is near zero",
+    "expected": "none",
+    "service": "feed-parser"
+  },
+  {
+    "logs": "ERROR SMTP relay returned 550: recipient mailbox does not exist\nmessage was retried despite the permanent rejection\nprovider reports normal service and other recipients receive mail",
+    "expected": "none",
+    "service": "outbound-mail"
+  },
+  {
+    "logs": "Pod cannot start because registry credentials were rejected with unauthorized\nimage pull backoff repeats for release 3.7.0\nexisting pods continue serving; no application container has started",
+    "expected": "none",
+    "service": "worker-deploy"
+  },
+  {
+    "logs": "ERROR payment was declined by issuer: card limit exceeded\nprovider returned a normal decline response for the authorization\nthere is no spike in server failures and subsequent requests work",
+    "expected": "none",
+    "service": "subscription-api"
+  }
+]

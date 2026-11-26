@@ -1,0 +1,77 @@
+[
+  {
+    "service": "payments-api",
+    "logs": "2024-05-01T10:00:01Z ERROR worker-3 killed: out of memory\n2024-05-01T10:00:02Z kernel: Out of memory: Killed process 4421 (java)\n2024-05-01T10:00:05Z pod payments-7f9 OOMKilled exit code 137\n2024-05-01T10:01:05Z pod payments-7f9 OOMKilled exit code 137",
+    "expected": "memory-oom"
+  },
+  {
+    "service": "search",
+    "logs": "2024-05-01T11:00:01Z WARN heap usage 97% and growing\n2024-05-01T11:00:09Z ERROR java.lang.OutOfMemoryError: Java heap space\n2024-05-01T11:00:10Z ERROR java.lang.OutOfMemoryError: Java heap space",
+    "expected": "memory-oom"
+  },
+  {
+    "service": "orders",
+    "logs": "2024-05-01T12:00:01Z ERROR could not acquire connection from pool: timeout after 30000ms\n2024-05-01T12:00:02Z ERROR FATAL: remaining connection slots are reserved, too many connections\n2024-05-01T12:00:03Z ERROR could not acquire connection from pool: timeout after 30000ms",
+    "expected": "db-connection-pool"
+  },
+  {
+    "service": "billing",
+    "logs": "2024-05-01T12:10:01Z ERROR psycopg2.OperationalError: connection pool exhausted\n2024-05-01T12:10:02Z WARN 48 requests waiting for a database connection\n2024-05-01T12:10:03Z ERROR idle in transaction sessions: 90",
+    "expected": "db-connection-pool"
+  },
+  {
+    "service": "ingest",
+    "logs": "2024-05-01T13:00:01Z ERROR write failed: No space left on device\n2024-05-01T13:00:02Z ERROR OSError: [Errno 28] No space left on device: /var/log/app.log\n2024-05-01T13:00:03Z CRITICAL disk usage /var at 100%",
+    "expected": "disk-full"
+  },
+  {
+    "service": "postgres",
+    "logs": "2024-05-01T13:30:01Z PANIC could not write to file pg_wal/xlogtemp: No space left on device\n2024-05-01T13:30:02Z ERROR inode usage 100 percent on /data",
+    "expected": "disk-full"
+  },
+  {
+    "service": "gateway",
+    "logs": "2024-05-01T14:00:01Z ERROR upstream returned 502 Bad Gateway\n2024-05-01T14:00:02Z ERROR GET /checkout 503 Service Unavailable\n2024-05-01T14:00:03Z ERROR GET /checkout 503 Service Unavailable\n2024-05-01T14:00:04Z ERROR 504 Gateway Timeout",
+    "expected": "http-5xx-spike"
+  },
+  {
+    "service": "web",
+    "logs": "2024-05-01T14:10:01Z error rate 38% 5xx responses after deploy v2.4.1\n2024-05-01T14:10:05Z ERROR Unhandled exception returning 500 Internal Server Error\n2024-05-01T14:10:09Z ERROR Unhandled exception returning 500 Internal Server Error",
+    "expected": "http-5xx-spike"
+  },
+  {
+    "service": "api",
+    "logs": "2024-05-01T15:00:01Z ERROR SSL certificate problem: certificate has expired\n2024-05-01T15:00:02Z ERROR x509: certificate has expired or is not yet valid\n2024-05-01T15:00:03Z ERROR TLS handshake failure",
+    "expected": "certificate-expiry"
+  },
+  {
+    "service": "partner-sync",
+    "logs": "2024-05-01T15:10:01Z ERROR curl: (60) SSL certificate verify failed: certificate expired\n2024-05-01T15:10:02Z ERROR x509 certificate verify failed",
+    "expected": "certificate-expiry"
+  },
+  {
+    "service": "events",
+    "logs": "2024-05-01T16:00:01Z WARN consumer group billing-consumers lag 1250000 on partition 3\n2024-05-01T16:00:05Z WARN rebalance triggered, consumer group lag increasing\n2024-05-01T16:00:09Z ERROR consumer lag growing, queue backlog 1.3M messages",
+    "expected": "kafka-consumer-lag"
+  },
+  {
+    "service": "notifications",
+    "logs": "2024-05-01T16:10:01Z ERROR poison message at offset 88121 partition 2, consumer stuck\n2024-05-01T16:10:04Z WARN consumer lag on partition 2 keeps increasing",
+    "expected": "kafka-consumer-lag"
+  },
+  {
+    "service": "auth",
+    "logs": "2024-05-01T17:00:01Z ERROR Temporary failure in name resolution: redis.internal\n2024-05-01T17:00:02Z ERROR getaddrinfo ENOTFOUND redis.internal\n2024-05-01T17:00:03Z ERROR NXDOMAIN lookup failed",
+    "expected": "dns-failure"
+  },
+  {
+    "service": "catalog",
+    "logs": "2024-05-01T17:10:01Z ERROR UnknownHostException: inventory.svc.cluster.local\n2024-05-01T17:10:02Z ERROR dns lookup timeout, CoreDNS unreachable",
+    "expected": "dns-failure"
+  },
+  {
+    "service": "batch",
+    "logs": "2024-05-01T18:00:01Z WARN cpu usage 99% on node worker-12\n2024-05-01T18:00:02Z ERROR container cpu throttled, load average 48 on 8 cores\n2024-05-01T18:00:03Z WARN request latency slow, cpu saturated",
+    "expected": "high-cpu"
+  }
+]
